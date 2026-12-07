@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORA - Pelatihan Dasar-Dasar Jaringan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header & Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="text-2xl font-bold text-sky-600 tracking-wider">NORA</div>
+      <nav>
+        <ul class="flex items-center gap-6">
+          <li><a href="#home" class="text-slate-600 hover:text-sky-600 font-medium transition">Beranda</a></li>
+          <li><a href="#kelas" class="text-slate-600 hover:text-sky-600 font-medium transition">Kelas Pelatihan</a></li>
+          <li id="menuAkun">
+            <button onclick="bukaModalAuth()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium transition shadow-sm">
+              Masuk / Daftar
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-gradient-to-r from-sky-600 to-blue-700 text-white py-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">Selamat Datang di NORA Training Center</h1>
+      <p class="text-lg md:text-xl text-sky-100">Kuasai Fondasi Jaringan, Server, dan Konfigurasi Perangkat dari Nol sampai lancar.</p>
+    </div>
+  </section>
+
+  <!-- Section 3 Kelas Utama -->
+  <section id="kelas" class="max-w-6xl mx-auto px-4 py-16 flex-grow">
+    <h2 class="text-2xl md:text-3xl font-bold text-center mb-10 text-slate-800">Pilihan Kelas Pelatihan</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Kelas 1 -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">1. Kelas Jaringan (Fisik)</h3>
+          <p class="text-slate-600 text-sm mb-4">Pelajari instalasi infrastruktur kabel fisik untuk kebutuhan jaringan lokal dan fiber optik.</p>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1 mb-6">
+            <li>Instalasi Kabel Fiber Optik</li>
+            <li>Instalasi Kabel LAN (UTP/STP RJ45)</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 rounded-lg transition text-sm" onclick="bukaDetail('jaringan')">Detail Kelas</button>
+          <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg transition text-sm" onclick="daftarKelas('jaringan', 'Kelas Jaringan (Fisik)')">Ikuti Kelas Ini</button>
+        </div>
+      </div>
+
+      <!-- Kelas 2 -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">2. Kelas Server (Virtual Machine)</h3>
+          <p class="text-slate-600 text-sm mb-4">Pelajari perancangan dan pembuatan Server Virtual untuk efisiensi infrastruktur IT.</p>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1 mb-6">
+            <li>Pembuatan Server Virtual Machine (VirtualBox)</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 rounded-lg transition text-sm" onclick="bukaDetail('server')">Detail Kelas</button>
+          <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg transition text-sm" onclick="daftarKelas('server', 'Kelas Server (Virtual Machine)')">Ikuti Kelas Ini</button>
+        </div>
+      </div>
+
+      <!-- Kelas 3 -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">3. Kelas Networking & Konfigurasi</h3>
+          <p class="text-slate-600 text-sm mb-4">Pelajari cara konfigurasi perangkat dan merancang topologi jaringan.</p>
+          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1 mb-6">
+            <li>Konfigurasi MikroTik, Router, Switch, & Access Point</li>
+            <li>Perancangan Jaringan dengan Cisco Packet Tracer</li>
+            <li>Manajemen IP Address, Subnetting, & Routing</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 rounded-lg transition text-sm" onclick="bukaDetail('networking')">Detail Kelas</button>
+          <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg transition text-sm" onclick="daftarKelas('networking', 'Kelas Networking & Konfigurasi')">Ikuti Kelas Ini</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal Pop-up Detail Kelas -->
+  <div id="modalDetail" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl p-6 max-w-md w-full relative shadow-xl">
+      <button onclick="tutupModal('modalDetail')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <h3 id="modalTitle" class="text-xl font-bold text-slate-800 mb-2">Detail Kelas</h3>
+      <p id="modalDescription" class="text-slate-600 text-sm leading-relaxed">Deskripsi lengkap...</p>
+    </div>
+  </div>
+
+  <!-- Modal Auth (Login & Register) -->
+  <div id="modalAuth" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl p-6 max-w-md w-full relative shadow-xl">
+      <button onclick="tutupModal('modalAuth')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      
+      <!-- Form Login -->
+      <div id="formLogin">
+        <h3 class="text-xl font-bold text-slate-800 mb-4">Masuk ke Akun NORA</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+            <input type="email" id="loginEmail" placeholder="nama@email.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kata Sandi</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+          <button onclick="prosesLogin()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-medium py-2.5 rounded-lg transition text-sm shadow-sm">Masuk</button>
+        </div>
+        <p class="switch-form text-center text-sm text-slate-600 mt-4">Belum punya akun? <a href="#" onclick="tampilRegister()" class="text-sky-600 font-semibold hover:underline">Daftar di sini</a></p>
+      </div>
+
+      <!-- Form Register -->
+      <div id="formRegister" class="hidden">
+        <h3 class="text-xl font-bold text-slate-800 mb-4">Buat Akun Baru</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+            <input type="text" id="regNama" placeholder="Nama Anda" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+            <input type="email" id="regEmail" placeholder="nama@email.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kata Sandi</label>
+            <input type="password" id="regPassword" placeholder="••••••••" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+          <button onclick="prosesRegister()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-medium py-2.5 rounded-lg transition text-sm shadow-sm">Daftar Akun</button>
+        </div>
+        <p class="switch-form text-center text-sm text-slate-600 mt-4">Sudah punya akun? <a href="#" onclick="tampilLogin()" class="text-sky-600 font-semibold hover:underline">Masuk di sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Profil / Dashboard Akun -->
+  <div id="modalProfil" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl p-6 max-w-md w-full relative shadow-xl">
+      <button onclick="tutupModal('modalProfil')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      <h3 id="profilNama" class="text-xl font-bold text-slate-800 mb-1">Profil Akun</h3>
+      <p id="profilEmail" class="text-slate-500 text-sm mb-6"></p>
+      
+      <h4 class="font-semibold text-slate-800 mb-2 text-sm">Kelas Yang Diikuti:</h4>
+      <ul id="daftarKelasSaya" class="list-disc list-inside text-sm text-slate-600 space-y-1 mb-6 bg-slate-50 p-3 rounded-lg border border-slate-200 min-h-[60px]">
+        <!-- Daftar kelas tersimpan akan muncul di sini -->
+      </ul>
+      
+      <button onclick="prosesLogout()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-medium py-2.5 rounded-lg transition text-sm shadow-sm">Keluar (Logout)</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-sm mt-auto">
+    <p>&copy; 2026 NORA Network Training Center. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Script JavaScript -->
+  <script>
+    // Data Detail Kelas
+    const detailData = {
+      jaringan: {
+        title: "Detail Kelas Jaringan (Fisik)",
+        desc: "Praktik penyambungan kabel Fiber Optik (Manual), crimping kabel LAN UTP/STP konektor RJ45, dan pengujian sinyal dengan LAN Tester & Odm."
+      },
+      server: {
+        title: "Detail Kelas Server (Virtual Machine)",
+        desc: "Instalasi server di VirtualBox untuk merancang arsitektur server Linux."
+      },
+      networking: {
+        title: "Detail Kelas Networking & Konfigurasi",
+        desc: "Konfigurasi MikroTik (IP, DHCP, Firewall), Access Point, Router, Switch, serta rancangan topologi jaringan menggunakan Cisco Packet Tracer."
+      }
+    };
+
+    // Toast Notification Modern
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      
+      const bgColor = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-sky-600';
+      
+      toast.className = `${bgColor} text-white px-4 py-3 rounded-lg shadow-lg text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto flex items-center justify-between min-w-[250px]`;
+      toast.innerHTML = `<span>${message}</span>`;
+      
+      container.appendChild(toast);
+      
+      // Animasi masuk
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+      
+      // Hapus setelah 3 detik
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Cek status login saat halaman dimuat
+    document.addEventListener("DOMContentLoaded", function() {
+      perbaruiTampilanHeader();
+    });
+
+    // Buka & Tutup Modal
+    function bukaDetail(kategori) {
+      document.getElementById('modalTitle').innerText = detailData[kategori].title;
+      document.getElementById('modalDescription').innerText = detailData[kategori].desc;
+      document.getElementById('modalDetail').classList.remove('hidden');
+      document.getElementById('modalDetail').classList.add('flex');
+    }
+
+    function bukaModalAuth() {
+      document.getElementById('modalAuth').classList.remove('hidden');
+      document.getElementById('modalAuth').classList.add('flex');
+    }
+
+    function tutupModal(idModal) {
+      document.getElementById(idModal).classList.remove('flex');
+      document.getElementById(idModal).classList.add('hidden');
+    }
+
+    function tampilRegister() {
+      document.getElementById('formLogin').classList.add('hidden');
+      document.getElementById('formRegister').classList.remove('hidden');
+    }
+
+    function tampilLogin() {
+      document.getElementById('formRegister').classList.add('hidden');
+      document.getElementById('formLogin').classList.remove('hidden');
+    }
+
+    // Fitur Autentikasi (Register & Login)
+    function prosesRegister() {
+      const nama = document.getElementById('regNama').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      if (!nama || !email || !password) {
+        showToast("Harap isi semua kolom dengan tepat!", "error");
+        return;
+      }
+
+      const user = { nama, email, password, kelasDiikuti: [] };
+      localStorage.setItem('user_' + email, JSON.stringify(user));
+      showToast("Pendaftaran berhasil! Silakan login.", "success");
+      tampilLogin();
+    }
+
+    function prosesLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const dataUser = localStorage.getItem('user_' + email);
+      if (!dataUser) {
+        showToast("Akun tidak ditemukan! Silakan daftar dahulu.", "error");
+        return;
+      }
+
+      const user = JSON.parse(dataUser);
+      if (user.password === password) {
+        localStorage.setItem('sessionUser', email);
+        showToast("Login berhasil! Selamat datang, " + user.nama, "success");
+        tutupModal('modalAuth');
+        perbaruiTampilanHeader();
+      } else {
+        showToast("Kata sandi salah!", "error");
+      }
+    }
+
+    function prosesLogout() {
+      localStorage.removeItem('sessionUser');
+      tutupModal('modalProfil');
+      showToast("Anda telah keluar.", "info");
+      perbaruiTampilanHeader();
+    }
+
+    // Perbarui Tampilan Header jika User Login
+    function perbaruiTampilanHeader() {
+      const sessionEmail = localStorage.getItem('sessionUser');
+      const menuAkun = document.getElementById('menuAkun');
+
+      if (sessionEmail) {
+        const user = JSON.parse(localStorage.getItem('user_' + sessionEmail));
+        menuAkun.innerHTML = `<button onclick="bukaProfil()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 px-4 py-2 rounded-lg font-semibold transition shadow-sm text-sm">${user.nama}</button>`;
+      } else {
+        menuAkun.innerHTML = `<button onclick="bukaModalAuth()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg font-medium transition shadow-sm text-sm">Masuk / Daftar</button>`;
+      }
+    }
+
+    // Buka Profil & Tampilkan Kelas yang Diikuti
+    function bukaProfil() {
+      const sessionEmail = localStorage.getItem('sessionUser');
+      const user = JSON.parse(localStorage.getItem('user_' + sessionEmail));
+
+      document.getElementById('profilNama').innerText = "Profil: " + user.nama;
+      document.getElementById('profilEmail').innerText = user.email;
+
+      const listKelas = document.getElementById('daftarKelasSaya');
+      listKelas.innerHTML = "";
+
+      if (!user.kelasDiikuti || user.kelasDiikuti.length === 0) {
+        listKelas.innerHTML = "<li class='text-slate-400 italic list-none'>Belum ada kelas yang diikuti.</li>";
+      } else {
+        user.kelasDiikuti.forEach(kelas => {
+          const li = document.createElement('li');
+          li.innerText = kelas;
+          listKelas.appendChild(li);
+        });
+      }
+
+      document.getElementById('modalProfil').classList.remove('hidden');
+      document.getElementById('modalProfil').classList.add('flex');
+    }
+
+    // Fitur Ikuti Kelas
+    function daftarKelas(idKelas, namaKelas) {
+      const sessionEmail = localStorage.getItem('sessionUser');
+
+      if (!sessionEmail) {
+        showToast("Anda harus masuk terlebih dahulu!", "error");
+        bukaModalAuth();
+        return;
+      }
+
+      const user = JSON.parse(localStorage.getItem('user_' + sessionEmail));
+
+      if (user.kelasDiikuti.includes(namaKelas)) {
+        showToast("Anda sudah terdaftar di kelas ini!", "info");
+        return;
+      }
+
+      user.kelasDiikuti.push(namaKelas);
+      localStorage.setItem('user_' + sessionEmail, JSON.stringify(user));
+      showToast("Berhasil mendaftar di " + namaKelas + "!", "success");
+    }
+  </script>
+</body>
+</html>
